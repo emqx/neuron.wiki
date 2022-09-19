@@ -287,7 +287,7 @@ $ make
 $ sudo make install     
 ```
 
-For cross-compilation of dependent libraries, please refer to neuron/install.sh at main · emqx/neuron .
+For cross-compilation of dependent libraries, please refer to [https://github.com/emqx/neuron/blob/main/install.sh](https://github.com/emqx/neuron/blob/main/install.sh).
 
 ### Step 3 Cross-compilation Of Source Code
 
