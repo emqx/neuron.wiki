@@ -1,1 +1,1 @@
-* [Instruction for cross compilation](https://github.com/emqx/neuron/wiki/Instructions-for-cross-compilation)
+* [Cross compilation](https://github.com/emqx/neuron/wiki/Cross-compilation)
