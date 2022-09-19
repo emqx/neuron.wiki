@@ -1,7 +1,7 @@
-[Application and driver instructions](https://neugates.io/docs/en/latest/neuron-driver.html)
+[Application and driver instructions](https://neugates.io/docs/en/latest/module-plugins/module-list.html)
 
-[API](https://neugates.io/docs/en/latest/neuron-api.html)
+[API](https://neugates.io/docs/en/latest/reference/http-api.html)
 
-[Error Codes](https://neugates.io/docs/en/latest/neuron-error-code.html)
+[Error Codes](https://neugates.io/docs/en/latest/reference/error-code.html)
 
-[mqtt-topics](https://neugates.io/docs/en/latest/neuron-mqtt-topics.html)
+[mqtt-topics](https://neugates.io/docs/en/latest/reference/mqtt-api.html)
