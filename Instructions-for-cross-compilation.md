@@ -1,5 +1,3 @@
-# Instructions for cross compilation
-
 Users always encounter some problems when using source code compilation. This article aims to introduce the cross-compilation process and some parameter descriptions.
 
 ## CMakeLists.txt File Parsing
