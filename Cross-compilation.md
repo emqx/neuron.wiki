@@ -182,6 +182,8 @@ $ sudo apt-get install -y gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf pkg-co
 
 Before cross-compiling the source code, the user needs to cross-compile the dependent library used in the cross-compilation, so that the dependent library is consistent with the platform for cross-compilation. Create a new directory file to store installation files, such as install.
 
+With the continuous updating of the code, the cross-compilation dependency library will also change. Please refer to [Install Dependencies] (https://github.com/emqx/neuron/blob/main/install-dependencies.md) for details.
+
 cmake general parameter description.
 
 * -D configures the parameters of cmake, the function is similar to set.
