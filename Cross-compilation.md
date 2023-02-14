@@ -251,7 +251,7 @@ $ sudo make install
 In the install directory, execute the following command to install the jwt dependency library.
 
 ```
-$ git clone https://github.com/benmcollins/libjwt.git
+$ git clone -b v1.13.1 https://github.com/benmcollins/libjwt.git
 $ cd libjwt
 $ mkdir build && cd build
 $ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DENABLE_PIC=ON -DBUILD_SHARED_LIBS=OFF
