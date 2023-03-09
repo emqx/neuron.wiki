@@ -196,6 +196,22 @@ cmake general parameter description.
 
 * CMAKE_PREFIX_PATH, a cross-compilation variable, specifies the installation location where the files to be compiled are located.
 
+[openssl](https://github.com/openssl/openssl.git)
+
+In the install directory, execute the following command to install the openssl dependency library.
+
+```
+$ echo "Installing openssl (1.1.1)"
+$ git clone -b OpenSSL_1_1_1 https://github.com/openssl/openssl.git         
+$ cd openssl         
+$ sudo mkdir -p /opt/externs/libs/arm-linux-gnueabihf/openssl/ssl           
+$ ./Configure linux-armv4 no-asm shared --prefix=/opt/externs/libs/arm-linux-gnueabihf --openssldir=/opt/externs/libs/arm-linux-gnueabihf/openssl/ssl --cross-compile-prefix=arm-linux-gnueabihf-       
+$ make clean         
+$ make      
+$ sudo make install_sw         
+$ make clean  
+```
+
 [zlog](https://github.com/HardySimpson/zlog.git)
 
 In the install directory, execute the following command to install the zlog dependent library.
@@ -213,26 +229,11 @@ In the install directory, execute the following command to install the jansson d
 
 ```
 $ git clone https://github.com/neugates/jansson.git
+$ cd jansson
 $ mkdir build && cd build
 $ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DJANSSON_BUILD_DOCS=OFF -DJANSSON_EXAMPLES=OFF
 $ make
 $ sudo make install
-```
-
-[openssl](https://github.com/openssl/openssl.git)
-
-In the install directory, execute the following command to install the openssl dependency library.
-
-```
-$ echo "Installing openssl (1.1.1)"
-$ git clone -b OpenSSL_1_1_1 https://github.com/openssl/openssl.git         
-$ cd openssl         
-$ mkdir -p /opt/externs/libs/arm-linux-gnueabihf/openssl/ssl           
-$ ./Configure linux-armv4 no-asm shared --prefix=/opt/externs/libs/arm-linux-gnueabihf --openssldir=/opt/externs/libs/arm-linux-gnueabihf/openssl/ssl --cross-compile-prefix=arm-linux-gnueabihf-       
-$ make clean         
-$ make      
-$ sudo make install_sw         
-$ make clean  
 ```
       
 [nng](https://github.com/neugates/nng.git)
@@ -240,10 +241,9 @@ $ make clean
 In the install directory, execute the following command to install the nng dependency library.
 
 ```
-$ git clone https://github.com/neugates/nng.git
-$ cd nng
-$ mkdir build && cd build
-$ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DBUILD_SHARED_LIBS=OFF -DNNG_TESTS=OFF
+$ git clone -b neuron https://github.com/neugates/NanoSDK.git
+$ cd NanoSDK && mkdir build && cd build
+$ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DBUILD_SHARED_LIBS=OFF -DNNG_TESTS=OFF -DNNG_ENABLE_SQLITE=ON -DNNG_ENABLE_TLS=ON
 $ make
 $ sudo make install
 ```
@@ -261,7 +261,31 @@ $ make
 $ sudo make install
 ```
 
-[MQTT-C](https://github.com/benmcollins/libjwt.git)
+[mbedtls](https://github.com/Mbed-TLS/mbedtls.git)
+
+In the install directory, execute the following command to install the mbedtls dependency library.
+
+```
+$ git clone -b v2.16.12 https://github.com/Mbed-TLS/mbedtls.git
+$ cd mbedtls && mkdir build && cd build
+$ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DBUILD_SHARED_LIBS=OFF  -DUSE_SHARED_MBEDTLS_LIBRARY=OFF -DENABLE_TESTING=OFF -DCMAKE_POSITION_INDEPENDENT_CODE=ON
+$ make
+$ sudo make install
+```
+
+[googletest](https://github.com/google/googletest.git)
+
+In the install directory, execute the following command to install the googletest dependency library.
+
+```
+$ git clone -b release-1.11.0 https://github.com/google/googletest.git 
+$ cd googletest && mkdir build && cd build
+$ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DBUILD_SHARED_LIBS=OFF
+$ make
+$ sudo make install
+```
+
+[MQTT-C](https://github.com/neugates/MQTT-C.git)
 
 In the install directory, execute the following command to install the MQTT-C dependency library.
 
