@@ -31,14 +31,6 @@ if(NOT CMAKE_SYSTEM_NAME)
   set(CMAKE_SYSTEM_NAME "Linux")
 endif()
 
-if(CMAKE_SYSTEM_NAME MATCHES "Linux")
-  add_definitions(-DNEU_PLATFORM_LINUX)
-elseif(CMAKE_SYSTEM_NAME MATCHES "Darwin")
-  add_definitions(-DNEU_PLATFORM_DARWIN)
-elseif(CMAKE_SYSTEM_NAME MATCHES "Windows")
-  add_definitions(-DNEU_PLATFORM_WINDOWS)
-endif()
-
 # disable alarms: =ON means disabled, =OFF means abled
 if(NOT DISABLE_WERROR)
   set(CMAKE_C_FLAGS "$ENV{CFLAGS} -Werror")
@@ -236,7 +228,7 @@ $ make
 $ sudo make install
 ```
       
-[nng](https://github.com/neugates/nng.git)
+[NanoSDK](https://github.com/neugates/NanoSDK.git)
 
 In the install directory, execute the following command to install the nng dependency library.
 
@@ -281,20 +273,6 @@ In the install directory, execute the following command to install the googletes
 $ git clone -b release-1.11.0 https://github.com/google/googletest.git 
 $ cd googletest && mkdir build && cd build
 $ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DBUILD_SHARED_LIBS=OFF
-$ make
-$ sudo make install
-```
-
-[MQTT-C](https://github.com/neugates/MQTT-C.git)
-
-In the install directory, execute the following command to install the MQTT-C dependency library.
-
-```
-$ git clone https://github.com/neugates/MQTT-C.git
-$ cd MQTT-C
-$ mkdir build && cd build
-// DCMAKE_C_COMPILER 定义 .cmake 文件路径
-$ cmake .. -DCMAKE_C_COMPILER=arm-linux-gnueabihf-gcc -DCMAKE_CXX_COMPILER=arm-linux-gnueabihf-g++ -DCMAKE_STAGING_PREFIX=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_PREFIX_PATH=/opt/externs/libs/arm-linux-gnueabihf -DCMAKE_POSITION_INDEPENDENT_CODE=ON -DMQTT_C_OpenSSL_SUPPORT=ON -DMQTT_C_EXAMPLES=OFF
 $ make
 $ sudo make install
 ```
